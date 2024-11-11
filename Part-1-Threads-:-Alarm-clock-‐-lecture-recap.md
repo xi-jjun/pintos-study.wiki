@@ -2,6 +2,7 @@
 ## 1. Current `timer_sleep()` implementation
 ### 1.1) for CPU cycle point of view
 process switches `READY` state and `RUNNING` state to check if an alarm has triggered or not
+
 --> It keeps crunching the CPU
 
 ### 1.2) for data structure point of view
@@ -14,7 +15,7 @@ It keeps executing `ready_list` loop.
 
 > `yield` is an action that occurs in a computer program during multithreading, of forcing a processor to relinquish control of the current running thread, and sending it to the end of the running queue, of the same scheduling priority. [wikipedia: yield](https://en.wikipedia.org/wiki/Yield_(multithreading))
 
---> 프로세서가 현재 실행중인 thread를 잠시 중단하고, 다른 thread에게 CPU를 넘겨주는 동작의 메서드
+--> 프로세서가 현재 실행중인 thread를 잠시 중단하고, 다른 thread에게 CPU를 넘겨주는 동작의 메서드.
 
 ## 2. Alarm clock
 objective : make `timer_sleep` more efficient
