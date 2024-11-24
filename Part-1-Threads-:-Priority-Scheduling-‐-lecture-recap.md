@@ -125,3 +125,49 @@ void lock_acquire (struct lock *lock);
 void lock_release (struct lock *lock);
 // Release the `lock`.
 ```
+
+### Condition variable in `PintOS`
+```c
+struct condition 
+  {
+    struct list waiters;        /* List of waiting threads. */
+  };
+```
+
+```c
+void cond_init (struct condition *cond);
+// init the condition variable data structure.
+
+void cond_wait (struct condition *, struct lock *);
+// Wait for signal by the condition variable.
+
+void cond_signal (struct condition *, struct lock *);
+// Send a signal to thread of the highest priority waiting in the condition variable.
+
+void cond_broadcast (struct condition *, struct lock *);
+// Send a signal to all threads waiting in the condition variable.
+```
+[what is condition variable](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf)
+
+There are functions to modify:
+```c
+// Modify to insert thread at `waiters` list in order of priority.
+void sema_down (..)
+void cond_wait (..)
+
+// Sort the waiters list in order of priority.
+void sema_up (..)
+void cond_signal (..)
+```
+
+## Priority Inversion
+The situation where thread of the higher priority waits thread of the lower priority.
+<img width="770" alt="image" src="https://github.com/user-attachments/assets/383fd937-9b86-4bd7-a8f8-c0f499b3163d">
+
+## Priority Donation
+Inherit its priority to the lock holder.
+<img width="770" alt="image" src="https://github.com/user-attachments/assets/26d9a781-86ae-42c5-912d-aca359fa6177">
+
+
+## References
+- [What is condition variable](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf)
