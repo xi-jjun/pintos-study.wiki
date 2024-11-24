@@ -1,4 +1,6 @@
 # Lecture Recap
+lecture video link : https://www.youtube.com/watch?v=myO2bs5LMak
+
 ## Priority in PintOS
 - range : `PRI_MIN(==0)` to `PRI_MAX(=63)`
   - The larger the number, the higher priority.
@@ -81,3 +83,45 @@ And change the synchronization primitives
 
 ### TO-BE : Lock is acquired by thread's priority
 <img width="730" alt="image" src="https://github.com/user-attachments/assets/41779e35-3366-48af-b4e7-751f387fbe34">
+
+### Semaphore in `PintOS`
+```c
+/* A counting semaphore. */
+struct semaphore 
+  {
+    unsigned value;             /* Current value. */
+    struct list waiters;        /* List of waiting threads. */
+  };
+```
+
+```c
+void sema_init (struct semaphore *sema, unsigned value);
+// init `semaphore` to the given `value`.
+
+void sema_down (struct semaphore *sema);
+// Request the `semaphore`. If it acquired the `semaphore`, then decrease the `value` by `.
+
+void sema_up (struct semaphore *sema);
+// Release the `semaphore` and increase the `value` by 1.
+```
+
+### Lock in `PintOS`
+```c
+/* Lock. */
+struct lock 
+  {
+    struct thread *holder;      /* Thread holding lock (for debugging). */
+    struct semaphore semaphore; /* Binary semaphore controlling access. */
+  };
+```
+
+```c
+void lock_init (struct lock *lock);
+// init the `lock` data structure.
+
+void lock_acquire (struct lock *lock);
+// Request the `lock`.
+
+void lock_release (struct lock *lock);
+// Release the `lock`.
+```
