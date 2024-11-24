@@ -17,4 +17,22 @@ When u insert the thread after creating thread, put the thread in the order of p
 
 When the thread is added to the `ready_list`, compare priority of new thread and priority of the current thread. If the priority of the new thread is higher, call `schedule ()`. (The current thread yields CPU)
 
+```c
+tid_t
+thread_create (const char *name, int priority,
+               thread_func *function, void *aux) 
+{
+  ...
+
+  /* Add to run queue. */
+  thread_unblock (t);
+
+  // Compare the priorities of the currently running thread
+  // and the newly inserted one.
+  // Yield the CPU if the newly one has higher priority then current one.
+  // Implement here...
+
+  return tid;
+}
+```
 
