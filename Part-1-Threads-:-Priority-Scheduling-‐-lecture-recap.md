@@ -49,3 +49,29 @@ void thread_set_priority (int new_priority);
 // --> Reorder the `ready_list`.
 ```
 
+```c
+void
+thread_unblock (struct thread *t) 
+{
+  enum intr_level old_level;
+
+  ASSERT (is_thread (t));
+
+  old_level = intr_disable ();
+  ASSERT (t->status == THREAD_BLOCKED);
+  // list_push_back (&ready_list, &t->elem); // remove
+  list_insert_ordered (&ready_list, &t->elem, cmp_priority, NULL); // add this
+
+  t->status = THREAD_READY;
+  intr_set_level (old_level);
+}
+```
+
+## Synchronization Primitives
+
+And change the synchronization primitives
+- Lock
+- Semaphore
+- Condition variable
+
+--> Wake up the waiting thread with respect to the thread's priority.
