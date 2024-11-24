@@ -9,3 +9,12 @@
   - `int thread_get_prioirty (void)`
   - Neither of them is being used yet.
 
+## Implementation of Priority Scheduling
+We like to maintain the `ready_list` sorted respectively thread's priority.
+
+When u insert the thread after creating thread, put the thread in the order of priority. 
+--> This is going to be very expensive.
+
+When the thread is added to the `ready_list`, compare priority of new thread and priority of the current thread. If the priority of the new thread is higher, call `schedule ()`. (The current thread yields CPU)
+
+
