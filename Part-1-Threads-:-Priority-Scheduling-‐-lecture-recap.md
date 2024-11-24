@@ -75,3 +75,9 @@ And change the synchronization primitives
 - Condition variable
 
 --> Wake up the waiting thread with respect to the thread's priority.
+
+### AS-IS : Lock is acquired by FIFO
+<img width="730" alt="image" src="https://github.com/user-attachments/assets/181c19c9-6697-4fc0-93ca-9e2e1e9720da">
+
+### TO-BE : Lock is acquired by thread's priority
+<img width="730" alt="image" src="https://github.com/user-attachments/assets/41779e35-3366-48af-b4e7-751f387fbe34">
